@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="El Hub">
+<meta name="robots" content="noindex">
+<title>El Hub</title>
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@500;600;700&family=Aleo:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<!--
+  PANTALLA DEL iPAD DEL HUB
+  Muestra lo que hay en el Linktree (linktr.ee/EL_HUB), pero con un toque se
+  entra directo al formulario o pagina de cada link.
+
+  Los links NO se cargan aca: se cargan en el Linktree, como siempre. Cada
+  hora GitHub copia el Linktree a links.json (ver linktree.py) y esta pagina
+  lo vuelve a leer sola cada 15 minutos.
+-->
+<style>
+:root {
+  --cielo: #3f9dd6;
+  --cielo-osc: #1f74b5;
+  --cielo-claro: #e8f4fc;
+  --tinta: #162138;
+  --gris: #5d6b82;
+  --borde: #d9e6f1;
+  --fondo: #f4f8fc;
+  --blanco: #fff;
+  --ambar: #8a5a00;
+  --ambar-claro: #fff1cc;
+  --radio: 22px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 17px/1.45 "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none; user-select: none;
+  min-height: 100vh;
+}
+h1, h2, h3 { margin: 0; }
+
+/* ---------- Encabezado ---------- */
+header {
+  background: linear-gradient(160deg, #4aa8e0 0%, var(--cielo) 45%, var(--cielo-osc) 100%);
+  color: #fff;
+  padding: calc(28px + env(safe-area-inset-top)) 40px 92px;
+  position: relative;
+  overflow: hidden;
+}
+header::after { /* curva suave al pie */
+  content: ""; position: absolute; left: -10%; right: -10%; bottom: -60px; height: 120px;
+  background: var(--fondo); border-radius: 50% 50% 0 0;
+}
+.cabeza { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 32px; position: relative; z-index: 1; }
+.cabeza img { width: 190px; height: auto; flex: none; }
+.cabeza h1 { font: 600 clamp(30px, 4vw, 44px)/1.1 Aleo, Georgia, serif; }
+.cabeza p { margin: 8px 0 0; font-size: 19px; opacity: .92; }
+
+/* ---------- Tarjetas ---------- */
+main { max-width: 1100px; margin: -56px auto 0; padding: 0 24px 40px; position: relative; z-index: 2; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 470px), 1fr)); gap: 20px; }
+
+.tarjeta {
+  display: flex; gap: 20px; align-items: stretch;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 16px;
+  box-shadow: 0 10px 30px -18px rgba(22, 33, 56, .35);
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+  animation: entra .45s ease both;
+}
+.tarjeta:active { transform: scale(.985); box-shadow: 0 4px 14px -10px rgba(22, 33, 56, .4); }
+@keyframes entra { from { opacity: 0; transform: translateY(12px); } }
+
+.foto {
+  flex: none; width: 128px; aspect-ratio: 1; border-radius: 16px; overflow: hidden;
+  background: var(--cielo-claro) center/cover no-repeat;
+}
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.cuerpo { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.cuando {
+  align-self: flex-start; margin-bottom: 6px;
+  background: var(--ambar-claro); color: var(--ambar);
+  font: 600 14px/1 Outfit, sans-serif; padding: 6px 10px; border-radius: 99px;
+}
+.tarjeta h2 { font: 600 22px/1.2 Outfit, sans-serif; letter-spacing: -.01em; }
+.texto {
+  color: var(--gris); font-size: 15.5px; margin: 6px 0 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.acciones { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 14px; }
+.ir {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--cielo-osc); color: #fff;
+  font: 600 16px/1 Outfit, sans-serif; padding: 12px 18px; border-radius: 99px;
+  max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ir svg { flex: none; }
+.ir.info { background: var(--cielo-claro); color: var(--cielo-osc); }
+.qr-btn {
+  margin-left: auto; flex: none;
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--borde); background: #fff; color: var(--cielo-osc);
+  font: 500 14px/1 "DM Sans", sans-serif; padding: 10px 12px; border-radius: 99px;
+}
+
+/* La primera del Linktree es la destacada: ocupa todo el ancho */
+.tarjeta.destacada { grid-column: 1 / -1; padding: 20px; }
+.tarjeta.destacada .foto { width: 200px; }
+.tarjeta.destacada h2 { font-size: 28px; }
+.tarjeta.destacada .texto { -webkit-line-clamp: 3; font-size: 16.5px; }
+
+/* ---------- Pie ---------- */
+footer { max-width: 1100px; margin: 0 auto; padding: 8px 24px calc(32px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.red {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #fff; border: 1px solid var(--borde); border-radius: 99px;
+  padding: 10px 18px 10px 12px; font: 500 16px/1 "DM Sans", sans-serif; color: var(--tinta); cursor: pointer;
+}
+.red svg { color: var(--cielo-osc); }
+.estado { text-align: center; color: var(--gris); padding: 40px 20px; font-size: 18px; }
+.estado a { color: var(--cielo-osc); font-weight: 600; }
+
+/* ---------- Ventana (QR y detalle) ---------- */
+.velo {
+  position: fixed; inset: 0; background: rgba(22, 33, 56, .55);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 10;
+}
+.velo.abierto { opacity: 1; pointer-events: auto; }
+.ventana {
+  background: #fff; border-radius: 28px; width: min(560px, 100%); max-height: 90vh; overflow: auto;
+  padding: 32px; text-align: center; transform: translateY(16px); transition: transform .2s ease;
+}
+.velo.abierto .ventana { transform: none; }
+.ventana h3 { font: 600 26px/1.2 Outfit, sans-serif; }
+.ventana .sub { color: var(--gris); margin: 6px 0 0; }
+.ventana .qr { width: 280px; height: 280px; margin: 22px auto 6px; }
+.ventana .qr svg { width: 100%; height: 100%; display: block; }
+.ventana .largo { text-align: left; white-space: pre-line; color: var(--tinta); margin: 18px 0 0; font-size: 17px; }
+.ventana .botones { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+.ventana button {
+  border: 0; font: 600 17px/1 Outfit, sans-serif; padding: 15px 22px; border-radius: 99px; cursor: pointer;
+}
+.ventana .primario { background: var(--cielo-osc); color: #fff; }
+.ventana .secundario { background: var(--cielo-claro); color: var(--cielo-osc); }
+
+/* iPad vertical y celulares */
+@media (max-width: 700px) {
+  header { padding: calc(22px + env(safe-area-inset-top)) 20px 84px; }
+  .cabeza { flex-direction: column; text-align: center; gap: 14px; }
+  .cabeza img { width: 150px; }
+  main { padding: 0 16px 32px; }
+  .foto, .tarjeta.destacada .foto { width: 96px; }
+  .tarjeta.destacada h2 { font-size: 23px; }
+  .qr-btn span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="cabeza">
+    <img src="logo.png" alt="El Hub">
+    <div>
+      <h1>¿Qué querés hacer hoy?</h1>
+      <p>Tocá una opción y te llevamos directo. O escaneá el QR y llevátelo en tu celu.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grilla" id="grilla"><p class="estado">Cargando…</p></div>
+</main>
+
+<footer id="pie"></footer>
+
+<div class="velo" id="velo" role="dialog" aria-modal="true">
+  <div class="ventana" id="ventana"></div>
+</div>
+
+<script>
+const LINKTREE = 'https://linktr.ee/EL_HUB';
+const REFRESCO = 15 * 60 * 1000;   // vuelve a leer los links cada 15 min
+const INACTIVO = 90 * 1000;        // sin tocar nada 90 s: cierra ventanas y sube
+
+const ICONOS = {
+  flecha: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  qr: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>',
+  instagram: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  youtube: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
+};
+const NOMBRES_REDES = { instagram: 'Instagram', youtube: 'YouTube', facebook: 'Facebook', tiktok: 'TikTok', whatsapp: 'WhatsApp' };
+
+let datos = null;
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+// Texto del Linktree sin los *asteriscos* de negrita de WhatsApp
+function limpio(s) { return String(s || '').replace(/\*/g, '').trim(); }
+// En la tarjeta va todo seguido y se corta a 2-3 lineas
+function resumen(s) { return limpio(s).replace(/\s*\n+\s*/g, ' '); }
+// Botones largos del Linktree ("Inscribite acá para saber más sobre...")
+// se cortan en "Inscribite acá" para que entren en la tarjeta
+function corto(s) {
+  s = limpio(s);
+  if (s.length <= 24) return s;
+  const m = s.match(/^(.{6,24}?)\s+(para|y|que|sobre)\s/);
+  return m ? m[1] : 'Entrar';
+}
+
+function tarjeta(l, i) {
+  const conLink = !!l.url;
+  const boton = conLink ? (corto(l.boton) || 'Entrar') : 'Ver más';
+  return `
+  <article class="tarjeta${i === 0 ? ' destacada' : ''}" data-i="${i}" style="animation-delay:${i * 60}ms">
+    <div class="foto">${l.imagen ? `<img src="${esc(l.imagen)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
+    <div class="cuerpo">
+      ${l.cuando ? `<span class="cuando">${esc(l.cuando)}</span>` : ''}
+      <h2>${esc(l.titulo)}</h2>
+      ${l.texto ? `<p class="texto">${esc(resumen(l.texto))}</p>` : ''}
+      <div class="acciones">
+        <span class="ir${conLink ? '' : ' info'}">${esc(boton)} ${conLink ? ICONOS.flecha : ICONOS.info}</span>
+        ${conLink ? `<button class="qr-btn" data-qr="${i}" aria-label="Ver QR">${ICONOS.qr}<span>QR</span></button>` : ''}
+      </div>
+    </div>
+  </article>`;
+}
+
+function pintar() {
+  const grilla = document.getElementById('grilla');
+  grilla.innerHTML = datos.links.map(tarjeta).join('');
+  document.getElementById('pie').innerHTML = (datos.redes || []).map((r, i) => `
+    <button class="red" data-red="${i}">${ICONOS[r.red] || ICONOS.flecha} ${esc(NOMBRES_REDES[r.red] || r.red)}</button>`).join('');
+}
+
+async function cargar() {
+  try {
+    const r = await fetch('links.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    const nuevos = await r.json();
+    if (!nuevos.links || !nuevos.links.length) throw new Error('vacio');
+    // Solo se repinta si cambio algo, y nunca con una ventana abierta
+    if (JSON.stringify(nuevos) !== JSON.stringify(datos) && !velo.classList.contains('abierto')) {
+      datos = nuevos;
+      pintar();
+    }
+  } catch (e) {
+    if (!datos) {
+      document.getElementById('grilla').innerHTML =
+        `<p class="estado">No pude cargar los links. Revisá el wifi o entrá a <a href="${LINKTREE}">linktr.ee/EL_HUB</a>.</p>`;
+    }
+  }
+}
+
+/* ---------- Ventanas ---------- */
+const velo = document.getElementById('velo');
+const ventana = document.getElementById('ventana');
+
+function qrSvg(url) {
+  if (typeof qrcode !== 'function') return '';
+  const q = qrcode(0, 'M');
+  q.addData(url);
+  q.make();
+  return q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+}
+
+function abrirQR(titulo, url) {
+  ventana.innerHTML = `
+    <h3>${esc(titulo)}</h3>
+    <p class="sub">Apuntá la cámara de tu celu al código</p>
+    <div class="qr">${qrSvg(url)}</div>
+    <div class="botones">
+      <button class="secundario" data-cerrar>Cerrar</button>
+      <button class="primario" data-ir="${esc(url)}">Abrir acá ${ICONOS.flecha}</button>
+    </div>`;
+  velo.classList.add('abierto');
+}
+
+function abrirInfo(l) {
+  ventana.innerHTML = `
+    ${l.cuando ? `<span class="cuando" style="display:inline-block">${esc(l.cuando)}</span>` : ''}
+    <h3>${esc(l.titulo)}</h3>
+    <p class="largo">${esc(limpio(l.texto))}</p>
+    <div class="botones"><button class="primario" data-cerrar>Listo</button></div>`;
+  velo.classList.add('abierto');
+}
+
+function cerrar() { velo.classList.remove('abierto'); }
+
+function ir(url) {
+  // Se abre en la misma pestaña: para volver, la flecha "atrás" de Safari
+  // (o deslizar desde el borde izquierdo).
+  window.location.href = url;
+}
+
+document.addEventListener('click', e => {
+  const qr = e.target.closest('[data-qr]');
+  if (qr) { const l = datos.links[+qr.dataset.qr]; abrirQR(l.titulo, l.url); return; }
+  const red = e.target.closest('[data-red]');
+  if (red) { const r = datos.redes[+red.dataset.red]; abrirQR(NOMBRES_REDES[r.red] || r.red, r.url); return; }
+  const irA = e.target.closest('[data-ir]');
+  if (irA) { ir(irA.dataset.ir); return; }
+  if (e.target.closest('[data-cerrar]') || e.target === velo) { cerrar(); return; }
+  const t = e.target.closest('.tarjeta');
+  if (t) { const l = datos.links[+t.dataset.i]; l.url ? ir(l.url) : abrirInfo(l); }
+});
+
+/* Si nadie toca nada por un rato, vuelve al inicio para el proximo */
+let reloj;
+function reiniciarReloj() {
+  clearTimeout(reloj);
+  reloj = setTimeout(() => { cerrar(); window.scrollTo({ top: 0, behavior: 'smooth' }); }, INACTIVO);
+}
+['pointerdown', 'scroll', 'keydown'].forEach(ev => addEventListener(ev, reiniciarReloj, { passive: true }));
+reiniciarReloj();
+
+// Al volver con "atrás" desde un formulario: ventana cerrada y links frescos
+addEventListener('pageshow', () => { cerrar(); cargar(); });
+setInterval(cargar, REFRESCO);
+cargar();
+</script>
+</body>
+</html>

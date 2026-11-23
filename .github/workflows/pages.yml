@@ -1,13 +1,22 @@
-# Publica la app del equipo en GitHub Pages.
+# Publica la app del equipo y la pantalla del iPad en GitHub Pages.
+#
+# OJO: este archivo se edita en el repo Hub (ipad/workflow.yml) y
+# ipad/publicar.sh lo copia al espejo. No tocarlo a mano en hub-equipo.
 #
 # El builder clasico de Pages fallaba en 0 segundos con "Page build failed"
 # sin mas detalle, asi que el sitio se despliega por Actions, que es el
 # camino que GitHub mantiene. No hay build: se sube la carpeta tal cual.
+#
+# Ademas, cada hora (y en cada publicacion) se copia el Linktree a
+# ipad/links.json, asi el iPad muestra lo mismo que el Linktree sin que nadie
+# toque nada. Si el Linktree falla, queda la ultima copia que este en el repo.
 name: Publicar la app
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,6 +37,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Copiar el Linktree para el iPad
+        run: python3 ipad/linktree.py ipad/links.json || echo "No se pudo leer el Linktree; queda la copia anterior"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
