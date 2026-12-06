@@ -552,7 +552,7 @@ function vistaTurnos() {
       const d = fechaDe(f);
       const cls = f === dom ? ' hoy' : (f < hoy ? ' pasado' : '');
       return `<div class="dia${cls}">
-        <div class="fecha"><span class="num">${d.getDate()}</span><small>${f === dom ? (f === hoy ? 'hoy' : 'próximo') : 'domingo'}</small></div>
+        <div class="fecha"><span class="num">${d.getDate()}</span><small>${f === dom ? (f === hoy ? 'hoy' : 'próximo') : DIAS[d.getDay()].toLowerCase()}</small></div>
         ${g[f].map(t => `<div class="celda">
           <div class="hora">${esc(hora(t['Reunión']))} hs<span>llegada ${esc(t.Llegada)}</span></div>
           <div class="gente">${gente(t)}</div>
