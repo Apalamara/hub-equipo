@@ -121,7 +121,7 @@ section[hidden] { display: none; }
 .dias { display: grid; gap: 12px; }
 .dia {
   background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio);
-  display: grid; grid-template-columns: 130px repeat(3, 1fr); align-items: stretch;
+  display: grid; grid-template-columns: 130px repeat(var(--n, 3), 1fr); align-items: stretch;
 }
 .dia.pasado { opacity: .55; }
 .dia.hoy { border-color: var(--azul); box-shadow: 0 0 0 1px var(--azul); }
@@ -171,6 +171,26 @@ section[hidden] { display: none; }
 .horarios button.con-pendiente::after, nav button.con-pendiente::after { content: ' •'; color: #e5484d; }
 .totales { margin-top: 20px; color: var(--gris); }
 .totales b { color: var(--tinta); }
+/* ---------- grafico de entregas ---------- */
+.grafico { margin-top: 32px; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 20px 20px 16px; }
+.grafico h2 { font-size: 20px; }
+.grafico .sub { font-size: 14px; margin-top: 2px; }
+.lectura { margin: 14px 0 6px; font-size: 15px; min-height: 1.5em; }
+.lectura b { font-family: Outfit, sans-serif; }
+.barras { display: flex; align-items: flex-end; gap: 2px; height: 140px; border-bottom: 1px solid var(--borde); }
+.barras button { flex: 1; height: 100%; border: 0; background: none; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+.barras .b { width: min(100%, 26px); background: var(--azul-medio); border-radius: 4px 4px 0 0; min-height: 2px; }
+.barras button[aria-pressed="true"] .b { background: var(--azul); }
+.barras .tope { font: 600 12px Outfit, sans-serif; color: var(--tinta); margin-bottom: 3px; }
+.ejex { display: flex; gap: 2px; margin-top: 6px; }
+.ejex span { flex: 1; text-align: center; font-size: 11px; color: var(--gris); min-width: 0; white-space: nowrap; }
+.grafico .pie-g { margin-top: 12px; font-size: 14px; color: var(--gris); }
+.grafico .pie-g b { color: var(--tinta); }
+.grafico details { margin-top: 10px; font-size: 14px; }
+.grafico summary { color: var(--azul); cursor: pointer; font-weight: 500; }
+.grafico table { margin-top: 8px; border-collapse: collapse; width: 100%; }
+.grafico th, .grafico td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--borde); }
+.grafico th:first-child, .grafico td:first-child { text-align: left; }
 
 /* ---------- stock ---------- */
 .stock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 22px; }
@@ -461,6 +481,8 @@ const COLORES = {
   rosa:     ['#fde6ef', '#b0285f', '#d23a78'],
   turquesa: ['#dff4f6', '#0e6f7a', '#13909e'],
   oliva:    ['#eef3dc', '#566510', '#76891a'],
+  naranja:  ['#ffe9dc', '#a3420e', '#d9601c'],
+  marron:   ['#f1e7df', '#6b4a30', '#8c6240'],
   gris:     ['#e9edf3', '#46536a', '#5b6b84'],
 };
 const ELEGIDOS = { Ani: 'rosa', Mar: 'verde', Joha: 'violeta', Gerby: 'ambar', Martu: 'turquesa', Facu: 'azul' };
@@ -474,8 +496,10 @@ function nombreColor(nombre) {
   if (ELEGIDOS[nombre]) return ELEGIDOS[nombre];
   const usados = new Set(Object.values(ELEGIDOS));
   const libres = Object.keys(COLORES).filter(c => !usados.has(c));
-  const sinElegir = vols.filter(x => !ELEGIDOS[x.Nombre]);
-  return libres[sinElegir.indexOf(v) % libres.length];
+  // solo los activos reparten los colores libres, asi no se repiten
+  const sinElegir = vols.filter(x => !ELEGIDOS[x.Nombre] && String(x.Activo).toUpperCase() === 'SI');
+  const i = sinElegir.indexOf(v);
+  return i < 0 ? 'gris' : libres[i % libres.length];
 }
 function color(nombre) {
   const c = nombreColor(nombre);
@@ -551,7 +575,7 @@ function vistaTurnos() {
     html += '<div class="dias">' + fechas.map(f => {
       const d = fechaDe(f);
       const cls = f === dom ? ' hoy' : (f < hoy ? ' pasado' : '');
-      return `<div class="dia${cls}">
+      return `<div class="dia${cls}"${g[f].length > 3 ? ` style="--n:${g[f].length}"` : ''}>
         <div class="fecha"><span class="num">${d.getDate()}</span><small>${f === dom ? (f === hoy ? 'hoy' : 'próximo') : DIAS[d.getDay()].toLowerCase()}</small></div>
         ${g[f].map(t => `<div class="celda">
           <div class="hora">${esc(hora(t['Reunión']))} hs<span>llegada ${esc(t.Llegada)}</span></div>
@@ -941,6 +965,61 @@ function filaEntrega(fecha, reunion) {
   return estado.datos.Entregas.find(f => f.Fecha === fecha && f['Reunión'] === reunion);
 }
 
+// ---------- grafico: chocolates por domingo (gente nueva), ultimos 3 meses ----------
+const SEMANAS_GRAFICO = 13;
+function datosGrafico() {
+  const tot = {};
+  (estado.datos.Entregas || []).forEach(f => {
+    const t = tot[f.Fecha] = tot[f.Fecha] || { Chocolates: 0, Bolsas: 0, Biblias: 0 };
+    MATERIALES.forEach(([m]) => { t[m] += Number(f[m]) || 0; });
+  });
+  // los domingos que ya pasaron (hoy cuenta si es domingo), con cero si no se anoto nada
+  const d = new Date(); d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() - d.getDay());
+  const lista = [];
+  for (let i = 0; i < SEMANAS_GRAFICO; i++) {
+    const f = iso(d);
+    lista.unshift({ fecha: f, ...(tot[f] || { Chocolates: 0, Bolsas: 0, Biblias: 0 }) });
+    d.setDate(d.getDate() - 7);
+  }
+  return lista;
+}
+function lecturaGrafico(x) {
+  return `Domingo ${fechaCorta(x.fecha)}: <b>${x.Chocolates}</b> chocolate${x.Chocolates === 1 ? '' : 's'} · ${x.Bolsas} bolsa${x.Bolsas === 1 ? '' : 's'} · ${x.Biblias} Biblia${x.Biblias === 1 ? '' : 's'}`;
+}
+function graficoEntregas() {
+  const lista = datosGrafico();
+  const max = Math.max(1, ...lista.map(x => x.Chocolates));
+  const suma = m => lista.reduce((a, x) => a + x[m], 0);
+  const prom = Math.round(suma('Chocolates') / lista.length);
+  const elegido = lista.find(x => x.fecha === ent.fecha) || lista[lista.length - 1];
+  const iMax = lista.findIndex(x => x.Chocolates === max);
+  return `<div class="grafico">
+    <h2>Chocolates por domingo</h2>
+    <p class="sub">Gente nueva en los últimos 3 meses · promedio ${prom} por domingo</p>
+    <div class="lectura" id="lecturaGrafico">${lecturaGrafico(elegido)}</div>
+    <div class="barras" role="group" aria-label="Chocolates por domingo">${lista.map((x, i) => `
+      <button data-barra="${i}" aria-pressed="${x === elegido}" aria-label="${fechaCorta(x.fecha)}: ${x.Chocolates} chocolates">
+        ${i === iMax && x.Chocolates ? `<span class="tope">${x.Chocolates}</span>` : ''}
+        <span class="b" style="height:${Math.round(x.Chocolates / max * 100)}%"></span>
+      </button>`).join('')}</div>
+    <div class="ejex">${lista.map((x, i) => `<span>${(lista.length - 1 - i) % 2 ? '' : fechaCorta(x.fecha)}</span>`).join('')}</div>
+    <div class="pie-g">En estos 3 meses: <b>${suma('Chocolates')}</b> chocolates · <b>${suma('Bolsas')}</b> bolsas · <b>${suma('Biblias')}</b> Biblias</div>
+    <details><summary>Ver como tabla</summary>
+      <table><thead><tr><th>Domingo</th><th>Chocolates</th><th>Bolsas</th><th>Biblias</th></tr></thead>
+      <tbody>${lista.slice().reverse().map(x => `<tr><td>${fechaCorta(x.fecha)}</td><td>${x.Chocolates}</td><td>${x.Bolsas}</td><td>${x.Biblias}</td></tr>`).join('')}</tbody></table>
+    </details>
+  </div>`;
+}
+function marcarBarra(btn) {
+  const lista = datosGrafico();
+  const x = lista[Number(btn.dataset.barra)];
+  if (!x) return;
+  document.querySelectorAll('[data-barra]').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  $('#lecturaGrafico').innerHTML = lecturaGrafico(x);
+}
+document.addEventListener('pointerover', e => { const b = e.target.closest('[data-barra]'); if (b && e.pointerType === 'mouse') marcarBarra(b); });
+
 function vistaEntregas() {
   if (!estado.datos.Entregas) estado.datos.Entregas = [];
   if (!ent.fecha) ent.fecha = domingoParaAnotar();
@@ -996,7 +1075,8 @@ function vistaEntregas() {
           : ok ? esc(ok)
           : editable ? 'Tocá + o − y después Cargar.' : 'Domingo cerrado: solo para mirar.'}</div>
     </div>
-    <div class="totales">Todo el domingo: <b>${total('Chocolates')}</b> chocolates · <b>${total('Bolsas')}</b> bolsas · <b>${total('Biblias')}</b> Biblias</div>`;
+    <div class="totales">Todo el domingo: <b>${total('Chocolates')}</b> chocolates · <b>${total('Bolsas')}</b> bolsas · <b>${total('Biblias')}</b> Biblias</div>
+    ${graficoEntregas()}`;
   $('nav [data-vista="entregas"]').classList.toggle('con-pendiente', Object.keys(ent.sinCargar).length > 0);
 }
 
@@ -1081,6 +1161,8 @@ function pintar() {
 }
 
 document.addEventListener('click', e => {
+  const barra = e.target.closest('[data-barra]');
+  if (barra) return marcarBarra(barra);
   const nav = e.target.closest('nav button');
   if (nav) return mostrar(nav.dataset.vista);
   const chip = e.target.closest('[data-yo]');
