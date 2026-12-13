@@ -236,6 +236,10 @@ section[hidden] { display: none; }
   background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio);
   padding: 14px; display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: start;
 }
+.ficha.destacada { border: 2px solid var(--azul); background: var(--azul-claro); }
+.ficha.destacada .cuando { background: var(--azul); color: #fff; }
+.ficha.destacada .cuando small { color: #fff; }
+.ficha.destacada a.link { background: var(--blanco); }
 .ficha.sin-cuando { grid-template-columns: 1fr auto; padding-left: 18px; }
 .ficha .cuando {
   background: var(--azul-claro); color: var(--azul); border-radius: 12px; padding: 8px 4px;
@@ -716,9 +720,9 @@ function eventosDe() {
 }
 
 // Una ficha: cuando (a la izquierda), que es (al medio) y la foto chica (a la derecha).
-function ficha(cuando, titulo, texto, img, extra) {
+function ficha(cuando, titulo, texto, img, extra, clase) {
   const url = String(img || '').trim();
-  return `<article class="ficha${cuando ? '' : ' sin-cuando'}">
+  return `<article class="ficha${cuando ? '' : ' sin-cuando'}${clase ? ' ' + clase : ''}">
     ${cuando ? `<div class="cuando">${cuando}</div>` : ''}
     <div class="cuerpo">${extra || ''}<h3>${esc(titulo)}</h3>${texto ? textoManual(texto) : ''}</div>
     ${/^https:\/\//.test(url) ? `<div class="miniatura">${imagen(url)}</div>` : ''}
@@ -749,10 +753,16 @@ function vistaInfo() {
     <div class="rotulo">Info</div>
     <h1 style="font-size:clamp(30px,4.4vw,44px)">Lo que hay que saber</h1>
     <p class="sub">Qué pasa en la iglesia, para saber qué contestar si alguien pregunta en el Hub.</p>`;
+  // Destacado = SI en la hoja Eventos: sale arriba de todo, resaltado, y no
+  // se repite en Próximas fechas.
+  const esDestacado = e => sinTilde(e.Destacado) === 'si';
+  const deFecha = e => ficha(cuandoFecha(e), e.Evento, e.Nota, e.Imagen,
+    (e.Fecha <= iso(pronto) ? '<span class="pronto">Esta semana</span>' : '') + area(e['Área']),
+    esDestacado(e) ? 'destacada' : '');
+  html += grupo('Para destacar', '', proximos.filter(esDestacado).map(deFecha));
   html += grupo('Próximas fechas', '', [
     ...vigentes.map(e => ficha(`<span>hasta</span><b>${fechaCorta(e.Hasta)}</b><small>desde ${fechaCorta(e.Fecha)}</small>`, e.Evento, e.Nota, e.Imagen, area(e['Área']))),
-    ...proximos.map(e => ficha(cuandoFecha(e), e.Evento, e.Nota, e.Imagen,
-      (e.Fecha <= iso(pronto) ? '<span class="pronto">Esta semana</span>' : '') + area(e['Área']))),
+    ...proximos.filter(e => !esDestacado(e)).map(deFecha),
   ]);
   const termina = e => !e.Hasta ? ''
     : `<span class="termina">${e.Hasta <= iso(pronto) ? 'Última vez' : 'Termina'} el ${DIAS[fechaDe(e.Hasta).getDay()].slice(0, 3)} ${fechaCorta(e.Hasta)}</span>`;
